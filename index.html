@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dhruti Gaudana - Data Analyst Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: white;
+            border-radius: 15px;
+            padding: 60px 40px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .profile-image {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid #4a90e2;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 15px rgba(74, 144, 226, 0.3);
+        }
+
+        h1 {
+            font-size: 2.8em;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-size: 1.3em;
+            color: #4a90e2;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .contact-info a {
+            color: #555;
+            text-decoration: none;
+            transition: color 0.3s;
+            font-size: 0.95em;
+        }
+
+        .contact-info a:hover {
+            color: #4a90e2;
+        }
+
+        .action-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.95em;
+        }
+
+        .btn-primary {
+            background: #4a90e2;
+            color: white;
+            border: 2px solid #4a90e2;
+        }
+
+        .btn-primary:hover {
+            background: #357abd;
+            border-color: #357abd;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(74, 144, 226, 0.3);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #4a90e2;
+            border: 2px solid #4a90e2;
+        }
+
+        .btn-secondary:hover {
+            background: #4a90e2;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(74, 144, 226, 0.3);
+        }
+
+        .summary {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .summary h2 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 2em;
+        }
+
+        .summary p {
+            color: #555;
+            font-size: 1.05em;
+            line-height: 1.8;
+        }
+
+        .skills {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .skills h2 {
+            color: #2c3e50;
+            margin-bottom: 30px;
+            font-size: 2em;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .skill-category {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 10px;
+            border-left: 4px solid #4a90e2;
+        }
+
+        .skill-category h3 {
+            color: #4a90e2;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+
+        .skill-category ul {
+            list-style: none;
+        }
+
+        .skill-category li {
+            color: #555;
+            padding: 5px 0;
+            font-size: 0.95em;
+        }
+
+        .skill-category li:before {
+            content: "▸ ";
+            color: #4a90e2;
+            font-weight: bold;
+        }
+
+        .projects {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .projects h2 {
+            color: #2c3e50;
+            margin-bottom: 30px;
+            font-size: 2em;
+        }
+
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+        }
+
+        .project-card {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 30px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border-top: 4px solid #4a90e2;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(74, 144, 226, 0.2);
+        }
+
+        .project-card h3 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 1.3em;
+        }
+
+        .project-tech {
+            color: #4a90e2;
+            font-size: 0.85em;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .project-card p {
+            color: #555;
+            margin-bottom: 15px;
+            font-size: 0.95em;
+            line-height: 1.6;
+        }
+
+        .project-link {
+            display: inline-block;
+            color: #4a90e2;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9em;
+            transition: color 0.3s;
+        }
+
+        .project-link:hover {
+            color: #357abd;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #555;
+            margin-top: 40px;
+        }
+
+        footer a {
+            color: #4a90e2;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2em;
+            }
+            .subtitle {
+                font-size: 1.1em;
+            }
+            header, .summary, .skills, .projects {
+                padding: 30px 25px;
+            }
+            .profile-image {
+                width: 150px;
+                height: 150px;
+            }
+            .contact-info {
+                flex-direction: column;
+                gap: 10px;
+            }
+            .action-buttons {
+                flex-direction: column;
+                width: 100%;
+            }
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+            .project-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <img src="./asset/profile-pic.jpg" alt="Dhruti Gaudana" class="profile-image">
+            <h1>Dhruti Gaudana</h1>
+            <p class="subtitle">Senior Data Analyst | Data Consultant</p>
+            
+            <div class="contact-info">
+                <a href="tel:+14752090761">📞 +1 475-209-0761</a>
+                <a href="mailto:dhrutigaudana.work@gmail.com">📧 dhrutigaudana.work@gmail.com</a>
+            </div>
+
+            <div class="action-buttons">
+                <a href="https://www.linkedin.com/in/dhruti-gaudana" target="_blank" class="btn btn-primary">
+                    <span>🔗</span> LinkedIn
+                </a>
+                <a href="https://github.com/dhruti9" target="_blank" class="btn btn-primary">
+                    <span>💻</span> GitHub
+                </a>
+                <a href="Dhruti_Gaudana_Resume_3Page.docx" download class="btn btn-secondary" onclick="window.open('./asset/Dhruti_Gaudana_DA.pdf')">
+                    <span>📄</span> Download Resume
+                </a>
+            </div>
+        </header>
+
+        <section class="summary">
+            <h2>About Me</h2>
+            <p>
+                Results-driven Data Analyst with 5+ years of experience transforming complex datasets into strategic insights across finance, healthcare, and banking sectors. I specialize in advanced SQL, Python, and data visualization tools (Power BI, Tableau) with a proven track record of improving data quality by 30%, reducing operational costs, and delivering analytics solutions that drive business decisions. I'm passionate about turning data into actionable insights and building scalable analytics solutions.
+            </p>
+        </section>
+
+        <section class="skills">
+            <h2>Core Competencies</h2>
+            <div class="skills-grid">
+                <div class="skill-category">
+                    <h3>Analytics & Statistics</h3>
+                    <ul>
+                        <li>Advanced SQL</li>
+                        <li>Python (Pandas, NumPy)</li>
+                        <li>Statistical Analysis</li>
+                        <li>A/B Testing</li>
+                        <li>Regression Analysis</li>
+                    </ul>
+                </div>
+
+                <div class="skill-category">
+                    <h3>Visualization & BI</h3>
+                    <ul>
+                        <li>Power BI</li>
+                        <li>Tableau</li>
+                        <li>DAX</li>
+                        <li>Dashboard Design</li>
+                        <li>Data Storytelling</li>
+                    </ul>
+                </div>
+
+                <div class="skill-category">
+                    <h3>Data Engineering</h3>
+                    <ul>
+                        <li>Data Modeling</li>
+                        <li>ETL Validation</li>
+                        <li>AWS (S3, Glue, Redshift)</li>
+                        <li>Data Pipelines</li>
+                        <li>SSIS, Alteryx</li>
+                    </ul>
+                </div>
+
+                <div class="skill-category">
+                    <h3>Domain Expertise</h3>
+                    <ul>
+                        <li>Finance & Banking</li>
+                        <li>Healthcare Analytics</li>
+                        <li>Fraud Detection</li>
+                        <li>Compliance (AML/KYC)</li>
+                        <li>Payment Systems</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="projects">
+            <h2>Featured Projects</h2>
+            <div class="project-grid">
+                <div class="project-card">
+                    <h3>Intelligent Medical Chatbot</h3>
+                    <p class="project-tech">Python • LLM • NLP • RAG • Vector Database</p>
+                    <p>
+                        Developing an AI-powered medical assistant leveraging Large Language Models and Retrieval Augmented Generation to provide intelligent symptom analysis and preliminary health guidance with contextual conversations.
+                    </p>
+                    <a href="https://github.com/dhruti9/chatbot-" target="_blank" class="project-link">View on GitHub →</a>
+                </div>
+
+                <div class="project-card">
+                    <h3>American Bank Loan Analytics</h3>
+                    <p class="project-tech">Power BI • DAX • Data Modeling</p>
+                    <p>
+                        Comprehensive multi-page Power BI dashboard analyzing 50,000+ bank loan records, providing insights on loan portfolio performance, risk assessment, and customer demographics with interactive visualizations.
+                    </p>
+                    <a href="https://github.com/dhruti9/american-bank-power-bi" target="_blank" class="project-link">View on GitHub →</a>
+                </div>
+
+                <div class="project-card">
+                    <h3>Retail Sales Analysis</h3>
+                    <p class="project-tech">SQL • Python • PostgreSQL</p>
+                    <p>
+                        Comprehensive SQL-based analysis of 100,000+ retail transactions to uncover sales patterns, customer behavior, and product performance trends using advanced CTEs, window functions, and aggregations.
+                    </p>
+                    <a href="https://github.com/dhruti9/sql_retail_sales" target="_blank" class="project-link">View on GitHub →</a>
+                </div>
+
+                <div class="project-card">
+                    <h3>Power BI Portfolio</h3>
+                    <p class="project-tech">Power BI • DAX • Data Visualization</p>
+                    <p>
+                        Collection of enterprise-grade Power BI dashboards demonstrating data analysis, visualization, and business intelligence skills across retail, finance, and healthcare domains with mobile-responsive layouts.
+                    </p>
+                    <a href="https://github.com/dhruti9/power-bi-" target="_blank" class="project-link">View on GitHub →</a>
+                </div>
+
+                <div class="project-card">
+                    <h3>Python Calculator & Scripts</h3>
+                    <p class="project-tech">Python • GUI Development • Tkinter</p>
+                    <p>
+                        Python-based calculator application with graphical user interface demonstrating proficiency in Python programming, error handling, and object-oriented programming principles.
+                    </p>
+                    <a href="https://github.com/dhruti9/python" target="_blank" class="project-link">View on GitHub →</a>
+                </div>
+
+                <div class="project-card">
+                    <h3>Portfolio Website</h3>
+                    <p class="project-tech">HTML • CSS • JavaScript • Responsive Design</p>
+                    <p>
+                        Responsive portfolio website showcasing data analytics projects, technical skills, and professional experience using modern web technologies with mobile-first design approach.
+                    </p>
+                    <a href="https://github.com/dhruti9/Dhrutiportfolio" target="_blank" class="project-link">View on GitHub →</a>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <p>&copy; 2026 Dhruti Gaudana. All rights reserved.</p>
+            <p>Built with passion for data analytics and insights.</p>
+        </footer>
+    </div>
+</body>
+</html>
